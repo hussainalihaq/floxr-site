@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Fill from '@/components/site/Fill';
+import Fill, { showPlaceholders, When } from '@/components/site/Fill';
 import RequestForm from '@/components/site/RequestForm';
 import SampleTable from '@/components/site/SampleTable';
 import HeroStart from '@/components/site/HeroStart';
 import {
-  CheckVisual, CloseoutVisual, CorrectionVisual, ListVisual, MarkedVisual, PrepareVisual, ProgressVisual, SendVisual,
+  CheckVisual, CloseoutVisual, CorrectionVisual, ListVisual, MarkedVisual, PrepareVisual, ProgressVisual, ReaderScreen, SendVisual,
 } from '@/components/site/Visuals';
 import { FOUNDER } from '@/lib/founder';
 import { CTA, EMAIL } from '@/lib/site';
@@ -25,8 +25,8 @@ const DELIVERABLES = [
 ];
 
 const STEPS = [
-  { name: 'Send the project book.', text: 'Share a link or upload the PDF. The mechanical sections are enough to start.', visual: <SendVisual /> },
-  { name: 'We prepare the files.', text: 'We list what is required, collect the product sheets and mark them up.', visual: <PrepareVisual /> },
+  { name: 'Send the project book.', text: `${uploadsReady() ? 'Share a link or upload the PDF.' : 'Share a link, or email it to us.'} The mechanical sections are enough to start.`, visual: <SendVisual /> },
+  { name: 'We prepare the files.', text: 'Our software reads the project book to find what is required. Our people check the list, then collect and mark the product sheets.', visual: <PrepareVisual /> },
   { name: 'You check and submit.', text: 'You review every file, ask for changes and send it out under your company’s name.', visual: <CheckVisual /> },
 ];
 
@@ -49,7 +49,7 @@ export default function Home() {
         <HeroStart />
       </section>
       <div className="hero-list wrap">
-        <SampleTable compact />
+        <ReaderScreen />
       </div>
 
       {/* The action bar sticks to the bottom of the screen until the form arrives. */}
@@ -57,8 +57,8 @@ export default function Home() {
       <section className="statement wrap" aria-label="Why Floxr exists">
         <p>
           <span>New technology went to the designers and the big builders.</span>{' '}
-          <span>The contractors who do the work were left with binders and PDFs.</span>{' '}
-          <span>Floxr is built for them.</span>
+          <span>Floxr brings it to the contractors who do the work.</span>{' '}
+          <span>Our software reads the project book. Our people check it.</span>
         </p>
       </section>
 
@@ -75,6 +75,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <p className="caption">Example screens. Not a client project.</p>
       </section>
 
       <section id="how" className="wrap block" aria-labelledby="how-title">
@@ -90,6 +91,7 @@ export default function Home() {
             </li>
           ))}
         </ol>
+        <p className="caption">Example screens. Not a client project.</p>
       </section>
 
       <section id="sample" className="wrap block" aria-labelledby="sample-title">
@@ -136,25 +138,29 @@ export default function Home() {
         <div className="questions">
           <h3>Who checks the work?</h3>
           <p>
-            We check each file before you see it: <Fill>{FOUNDER.whoChecks}</Fill>. Then you review it and
-            decide what goes out.
+            Our software reads the project book. A person at Floxr checks each file before you see it.{' '}
+            <When value={FOUNDER.whoChecks}><Fill>{FOUNDER.whoChecks}</Fill>. </When>
+            Then you review it and decide what goes out.
           </p>
           <h3>Where are you based?</h3>
           <p>
-            Floxr is based in Lahore, Pakistan. You can reach us:{' '}
-            <Fill>{FOUNDER.workingHours}</Fill>. <Link href="/about">About Floxr</Link>.
+            Floxr is based in Lahore, Pakistan.{' '}
+            <When value={FOUNDER.workingHours}>You can reach us <Fill>{FOUNDER.workingHours}</Fill>. </When>
+            <Link href="/about">About Floxr</Link>
           </p>
           <h3>How are my files handled?</h3>
           <p>
-            Files sent through this site go into private storage and are never given a public link. Who can
-            open them: <Fill>{FOUNDER.fileAccess}</Fill>. When they are deleted:{' '}
-            <Fill>{FOUNDER.fileRetention}</Fill>. AI tools: <Fill>{FOUNDER.aiUse}</Fill>.{' '}
-            <Link href="/privacy">Read the privacy page</Link>.
+            {uploadsReady() && 'Files sent through this site go into private storage. '}
+            We never give your files a public link.{' '}
+            <When value={FOUNDER.fileAccess}>Who can open them: <Fill>{FOUNDER.fileAccess}</Fill>. </When>
+            <When value={FOUNDER.fileRetention}>When they are deleted: <Fill>{FOUNDER.fileRetention}</Fill>. </When>
+            <When value={FOUNDER.aiUse}>AI: <Fill>{FOUNDER.aiUse}</Fill>. </When>
+            <Link href="/privacy">Read the privacy page</Link>
           </p>
           <h3>What if the architect asks for changes?</h3>
           <p>
             Send us the comments. We update the files and return them to you to check and resubmit.{' '}
-            <Fill>{FOUNDER.architectChanges}</Fill>.
+            <When value={FOUNDER.architectChanges}><Fill>{FOUNDER.architectChanges}</Fill>.</When>
           </p>
         </div>
       </section>
@@ -170,7 +176,7 @@ export default function Home() {
           Tell us about the job. We’ll prepare 10 documents from your project book for you to check.
         </p>
         <div className="card-form">
-          <RequestForm uploads={uploadsReady()} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+          <RequestForm uploads={uploadsReady()} uploadNote={showPlaceholders} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
         </div>
         <p>
           Prefer email? Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.

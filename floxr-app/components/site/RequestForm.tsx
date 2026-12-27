@@ -25,7 +25,7 @@ type State =
 
 type Errors = Partial<Record<'name' | 'email' | 'projectName' | 'file', string>>;
 
-export default function RequestForm({ uploads, siteKey }: { uploads: boolean; siteKey?: string }) {
+export default function RequestForm({ uploads, uploadNote, siteKey }: { uploads: boolean; uploadNote: boolean; siteKey?: string }) {
   const [state, setState] = useState<State>({ step: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
   const form = useRef<HTMLFormElement>(null);
@@ -206,7 +206,7 @@ export default function RequestForm({ uploads, siteKey }: { uploads: boolean; si
           <input {...field('file', 'h-file')} type="file" accept="application/pdf,.pdf" disabled={busy} />
           {problem('file')}
         </div>
-      ) : (
+      ) : uploadNote && (
         <p><mark className="fill">[PDF upload appears here once private storage is connected]</mark></p>
       )}
       <div className="field">

@@ -73,6 +73,7 @@ export async function POST(request: Request) {
   const key = file ? `requests/${id}.pdf` : null;
 
   let saved = false;
+  let savedElsewhere = false;
   try {
     const recent = await prisma.sampleRequest.count({
       where: { ipHash, createdAt: { gt: new Date(Date.now() - 3_600_000) } },
@@ -89,7 +90,20 @@ export async function POST(request: Request) {
     });
     saved = true;
   } catch (error) {
-    console.error('[request] could not save to the database', { id, error });
+    console.error('[request] could not save to SampleRequest, trying ContactSubmission', { id, error });
+    // That older table already exists, so requests are kept before setup is finished.
+    try {
+      await prisma.contactSubmission.create({
+        data: {
+          name, email,
+          scope: [`Sample request: ${projectName}`, company && `Company: ${company}`, projectLink && `Link: ${projectLink}`,
+            file && `PDF: ${fileName}`, message].filter(Boolean).join('\n'),
+        },
+      });
+      savedElsewhere = true;
+    } catch (fallbackError) {
+      console.error('[request] could not save to ContactSubmission either', { id, error: fallbackError });
+    }
   }
 
   // Email now, before any upload, so a dropped upload never loses the request.
@@ -108,7 +122,7 @@ export async function POST(request: Request) {
         '',
         message ?? '(no message)',
         '',
-        saved ? `Saved as ${id}` : 'WARNING: not saved to the database. Keep this email.',
+        saved ? `Saved as ${id}` : savedElsewhere ? 'Saved under Contact Submissions' : 'WARNING: not saved to the database. Keep this email.',
       ].join('\n'),
     });
     emailed = true;
@@ -117,7 +131,7 @@ export async function POST(request: Request) {
     console.error('[request] email step failed', { id, emailed, error });
   }
 
-  if (!saved && !emailed) return fail(503, 'We couldn’t receive your request. Please email it to us instead.');
+  if (!saved && !savedElsewhere && !emailed) return fail(503, 'We couldn’t receive your request. Please email it to us instead.');
   if (!file || !key) return NextResponse.json({ ok: true });
 
   try {

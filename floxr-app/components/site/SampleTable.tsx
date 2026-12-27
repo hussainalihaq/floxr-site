@@ -1,14 +1,12 @@
-import Fill from './Fill';
 import { SAMPLE } from '@/lib/founder';
 
-export default function SampleTable({ compact = false }: { compact?: boolean }) {
-  const rows = compact ? SAMPLE.rows.slice(0, 5) : SAMPLE.rows;
+export default function SampleTable() {
   return (
     <div className="sheet">
-      <table className={compact ? 'list compact' : 'list'}>
+      <table className="list">
         <caption>
           <strong>Document list</strong>
-          <span>{SAMPLE.isReal ? SAMPLE.label : <mark className="fill">{SAMPLE.placeholderLabel}</mark>}</span>
+          <span>{SAMPLE.isReal ? SAMPLE.label : SAMPLE.exampleLabel}</span>
         </caption>
         <thead>
           <tr>
@@ -19,15 +17,15 @@ export default function SampleTable({ compact = false }: { compact?: boolean }) 
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {SAMPLE.rows.map((r) => (
             <tr key={r.document}>
               <th scope="row">{r.document}</th>
               <td data-label="Section">
                 <span className="num">{r.section}</span>
-                {!compact && <span className="section-title">{r.title}</span>}
+                <span className="section-title">{r.title}</span>
               </td>
-              <td data-label="Paragraph"><Fill>{r.paragraph}</Fill></td>
-              <td data-label="Page"><Fill>{r.page}</Fill></td>
+              <td data-label="Paragraph" className="num">{r.paragraph}</td>
+              <td data-label="Page" className="num">{r.page}</td>
             </tr>
           ))}
         </tbody>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import ClickTracker from '@/components/site/ClickTracker';
-import Fill from '@/components/site/Fill';
+import Fill, { When } from '@/components/site/Fill';
 import { FOUNDER } from '@/lib/founder';
 import { DESCRIPTION, EMAIL, SITE_URL, TITLE } from '@/lib/site';
 import './site.css';
@@ -74,7 +74,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <div className="footer-row">
             <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
             <address>
-              Floxr, <Fill>{FOUNDER.postalAddress}</Fill>, Pakistan
+              Floxr, <When value={FOUNDER.postalAddress}><Fill>{FOUNDER.postalAddress}</Fill>, </When>Lahore, Pakistan
             </address>
             <p><Link href="/privacy">Privacy</Link></p>
           </div>

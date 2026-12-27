@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const CHANGES = [
-  ['Reading the whole project book to find what’s required', 'A document list with page numbers'],
+  ['Reading the whole project book to find what’s required', 'Software reads it, a person checks it, and you get a document list with page numbers'],
   ['Chasing product sheets one at a time', 'Sheets collected and marked for you to check'],
   ['Gathering warranties and manuals when the job is nearly over', 'One closeout pack, in the order the project book asks for'],
 ];
@@ -29,7 +29,8 @@ export default function About() {
         <h1>Built for the contractors new technology passed by.</h1>
         <p className="lede">
           Too much construction technology is made for designers and large builders. The contractor who installs
-          the work still gets a thick project book and a deadline. Floxr takes on that paperwork.
+          the work still gets a thick project book and a deadline. Our software
+          reads the book, and our people check the work before it reaches you.
         </p>
         <Link href="/#request" className="button" data-track="about">{CTA}</Link>
       </section>

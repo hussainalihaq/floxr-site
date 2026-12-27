@@ -2,16 +2,17 @@
 
 ## 1. Fill in the placeholders
 
-All of them are in `lib/founder.ts`. They show with a dashed outline on the site.
+All of them are in `lib/founder.ts`. Previews show them with a dashed outline.
+The live site leaves unanswered ones out, so nothing unfinished is ever public.
 
 | Where it shows | What is needed |
 |---|---|
-| Home, hero and sample | The real document list: document, section, paragraph and page. Then set `isReal: true` |
+| Home, sample | The site shows labelled example rows until you add the real document list: document, section, paragraph and page. Then set `isReal: true` |
 | Home, questions | Who checks each file, and their relevant experience |
 | Home, questions | Hours you can be reached, in US Eastern time |
 | Home, questions and Privacy | Who can open client files |
 | Home, questions and Privacy | How long files are kept |
-| Home, questions and Privacy | Whether AI tools are used on client files |
+| Home, questions and Privacy | Whether the software that reads project books uses AI, and which company runs it |
 | Home, questions | Rounds of changes included, and how quickly you return them |
 | Footer and Privacy | Postal address in Lahore |
 | Privacy | Registered business name, storage provider and region, start date |
@@ -19,7 +20,8 @@ All of them are in `lib/founder.ts`. They show with a dashed outline on the site
 ## 2. Create the database table
 
 Run `prisma/migrations/20261228000000_sample_request/migration.sql` in the Supabase SQL editor.
-It adds one table and does not change existing ones.
+It adds one table and does not change existing ones. Until then, requests are saved in the older
+contact table and show in `/admin` under Contact Submissions.
 
 ## 3. Create private file storage
 
