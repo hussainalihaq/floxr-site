@@ -368,3 +368,23 @@ model AuditSubmission {
   objective String
   createdAt DateTime @default(now())
 }
+
+// Requests for a free sample, from the form on the home page
+model SampleRequest {
+  id          String    @id
+  name        String
+  company     String?
+  email       String
+  projectName String
+  projectLink String?
+  message     String?
+  fileKey     String?
+  fileName    String?
+  fileSize    BigInt?
+  fileStatus  String    @default("none") // none, uploading, stored
+  emailedAt   DateTime?
+  ipHash      String?
+  createdAt   DateTime  @default(now())
+
+  @@index([ipHash, createdAt])
+}

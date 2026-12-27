@@ -1,18 +1,10 @@
 import type { MetadataRoute } from 'next';
-
-const SITE = 'https://www.floxr.co';
+import { SITE_URL } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        // Private surfaces: the responses dashboard, the HR app, and the API.
-        disallow: ['/admin', '/api/', '/dashboard', '/login', '/signup', '/onboarding', '/employees', '/payroll'],
-      },
-    ],
-    sitemap: `${SITE}/sitemap.xml`,
-    host: SITE,
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin', '/api/'] }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
