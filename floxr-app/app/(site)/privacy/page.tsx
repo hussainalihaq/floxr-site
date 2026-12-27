@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <>
-      <section className="page-head wrap">
+      <section className="panel page-head">
         <h1>Privacy</h1>
         <p className="lede">What we collect, where it goes and how to have it deleted.</p>
         <p>In effect from: <Fill>{FOUNDER.privacyDate}</Fill></p>

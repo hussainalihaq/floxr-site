@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Public_Sans } from 'next/font/google';
+import { Inter, Newsreader } from 'next/font/google';
 import Link from 'next/link';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -9,7 +9,8 @@ import { FOUNDER } from '@/lib/founder';
 import { DESCRIPTION, EMAIL, SITE_URL, TITLE } from '@/lib/site';
 import './site.css';
 
-const sans = Public_Sans({ subsets: ['latin'], display: 'swap', variable: '--sans' });
+const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--sans' });
+const serif = Newsreader({ subsets: ['latin'], display: 'swap', variable: '--serif', axes: ['opsz'] });
 
 const ogImage = {
   url: '/og-submittals.png',
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: [ogImage] },
 };
 
-export const viewport: Viewport = { themeColor: '#F7F8F6', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#FFFFFF', colorScheme: 'light' };
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -49,12 +50,12 @@ const jsonLd = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a className="skip" href="#main">Skip to main content</a>
 
-        <header className="header wrap">
+        <header className="header">
           <Link href="/" className="logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/floxr-logo-static.svg" alt="Floxr home" width={77} height={40} />
@@ -69,18 +70,16 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
         <main id="main" tabIndex={-1}>{children}</main>
 
-        <footer className="footer">
-          <div className="wrap">
-            <p>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </p>
+        <footer className="footer wrap">
+          <div className="footer-row">
+            <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
             <address>
               Floxr, <Fill>{FOUNDER.postalAddress}</Fill>, Pakistan
             </address>
-            <p>
-              <Link href="/privacy">Privacy</Link>
-            </p>
+            <p><Link href="/privacy">Privacy</Link></p>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="wordmark" src="/floxr-logo-static.svg" alt="" width={1150} height={600} loading="lazy" />
         </footer>
 
         <ClickTracker />

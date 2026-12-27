@@ -13,7 +13,6 @@ All of them are in `lib/founder.ts`. They show with a dashed outline on the site
 | Home, questions and Privacy | How long files are kept |
 | Home, questions and Privacy | Whether AI tools are used on client files |
 | Home, questions | Rounds of changes included, and how quickly you return them |
-| About | Real names, roles, short bios and photos |
 | Footer and Privacy | Postal address in Lahore |
 | Privacy | Registered business name, storage provider and region, start date |
 

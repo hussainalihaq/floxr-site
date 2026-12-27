@@ -21,11 +21,6 @@ export const FOUNDER = {
   privacyDate: '[Date this policy takes effect]',
 };
 
-export const TEAM = [
-  { name: '[Founder name]', role: '[Role]', bio: '[One or two true sentences about relevant experience]', photo: null as string | null },
-  { name: '[Team member name]', role: '[Role]', bio: '[One or two true sentences about relevant experience]', photo: null as string | null },
-];
-
 /**
  * THE SAMPLE. Section numbers and titles below are standard CSI MasterFormat
  * ones, but the rows are NOT from a real project book yet. Replace them with the
